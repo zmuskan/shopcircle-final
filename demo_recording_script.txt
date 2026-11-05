@@ -1,0 +1,12 @@
+Demo recording script (60–90 seconds)
+
+1. Open the app and show the ShopCircle landing screen.
+2. Point out the full-catalogue browse state and the search bar.
+3. Ask for a query such as: "Find me a phone under ₹20,000 with 5G".
+4. Show the filtered recommendations and the AI/fallback status caption.
+5. Select two phones to compare from the product grid.
+6. Open the comparison dialog and highlight the side-by-side comparison.
+7. Add one phone to the cart and open the cart popup.
+8. Proceed to checkout preview and show the order summary.
+9. Close the dialog and explain that this is a prototype checkout flow.
+10. End with the brand, search, comparison, and cart experience as the key product story.
