@@ -107,6 +107,7 @@ ss.setdefault("last_query", "")
 ss.setdefault("search_mode", "browse")
 ss.setdefault("active_search_context", None)
 ss.setdefault("catalogue_page", 0)
+ss.setdefault("display_sort", "Recommended")
 
 
 # ============================================================
@@ -540,6 +541,7 @@ def run_query(query):
         return
 
     ss.catalogue_page = 0
+    ss.display_sort = "Recommended"
     ss.last_query = query
     ss.search_mode = "results"
 
@@ -1017,7 +1019,8 @@ with main:
         result = {
             "status": "success",
             "products": catalogue.copy(),
-            "filters": {},
+            "eligible_products": catalogue.copy(),
+            "filters": [],
             "eligible_count": len(catalogue),
             "displayed_count": len(catalogue),
             "selection_description": "Explore all 500 phones",
@@ -1033,86 +1036,109 @@ with main:
     if status == "browse":
         products = catalogue.head(BROWSE_LIMIT).copy()
 
-    elif not products.empty:
+    elif status == "success":
+        # Sort the full eligible set without rerunning Shoppie's AI.
+        products = result.get(
+            "eligible_products",
+            result.get("products", pd.DataFrame())
+        ).copy()
 
-        eligible_count = result.get(
-            "eligible_count",
-            len(products),
-        )
-        displayed_count = result.get(
-            "displayed_count",
-            len(products),
-        )
-        count_col, sort_col = st.columns(
-            [2, 2],
-            vertical_alignment="center",
-        )
+        sort_options = [
+            "Recommended",
+            "Price: Low to High",
+            "Price: High to Low",
+            "Battery: High to Low",
+            "Weight: Low to High",
+        ]
+
+        sort_col, count_col = st.columns([2, 2])
+
+        with sort_col:
+            selected_sort = st.selectbox(
+                "Sort products",
+                options=sort_options,
+                key="display_sort",
+            )
+
+        sort_columns = {
+            "Price: Low to High": ("Price (INR)", True),
+            "Price: High to Low": ("Price (INR)", False),
+            "Battery: High to Low": ("Battery (mAh)", False),
+            "Weight: Low to High": ("Weight (g)", True),
+        }
+
+        if selected_sort in sort_columns:
+            column, ascending = sort_columns[selected_sort]
+            if column in products.columns:
+                products[column] = pd.to_numeric(
+                    products[column], errors="coerce"
+                )
+                products = products.sort_values(
+                    column,
+                    ascending=ascending,
+                    na_position="last",
+                    kind="stable",
+                )
+
+        if not result.get("show_all", False):
+            limit = result.get("requested_limit") or 5
+            products = products.head(int(limit))
 
         with count_col:
             st.caption(
-                f"{eligible_count} eligible · "
-                f"{displayed_count} displayed"
+                f"{result.get('eligible_count', len(products))} eligible · "
+                f"{len(products)} displayed"
             )
 
-        with sort_col:
-            st.caption(
-                result.get("sort_label", "Recommended")
-            )
-
-        # --------------------------------------------------------
-        # PAGINATED PRODUCT GRID
-        # --------------------------------------------------------
-        total_products = len(products)
-        total_pages = max(1, (total_products + PAGE_SIZE - 1) // PAGE_SIZE)
-        ss.setdefault("catalogue_page", 0)
-        ss.catalogue_page = min(ss.catalogue_page, total_pages - 1)
-        page = ss.catalogue_page
-        start = page * PAGE_SIZE
-        end = min(start + PAGE_SIZE, total_products)
-        st.caption(
-            f"Showing {start + 1}–{end} of {total_products} products"
-        )
-        grid_products = products.iloc[start:end]
-        grid_columns = st.columns(4, gap="medium")
-        for index, (_, product) in enumerate(grid_products.iterrows()):
-            with grid_columns[index % 4]:
-                render_product_card(product, start + index)
-
-        previous_col, page_col, next_col = st.columns([1, 2, 1])
-        with previous_col:
-            if st.button(
-                "← Previous",
-                disabled=(page == 0),
-                use_container_width=True,
-                key="previous_catalogue_page",
-            ):
-                ss.catalogue_page -= 1
-                st.rerun()
-        with page_col:
-            st.markdown(
-                f"<div style='text-align:center;padding:10px'>"
-                f"Page {page + 1} of {total_pages}</div>",
-                unsafe_allow_html=True,
-            )
-        with next_col:
-            if st.button(
-                "Next →",
-                disabled=(page >= total_pages - 1),
-                use_container_width=True,
-                key="next_catalogue_page",
-            ):
-                ss.catalogue_page += 1
-                st.rerun()
+        result["displayed_count"] = len(products)
 
     else:
+        products = result.get("products", pd.DataFrame()).copy()
 
-        if status == "browse":
-            st.info("There are no catalogue records to display.")
-        elif status == "success":
-            st.info(
-                "The search completed, but no products were returned."
-            )
+    # --------------------------------------------------------
+    # PAGINATED PRODUCT GRID
+    # --------------------------------------------------------
+    total_products = len(products)
+    total_pages = max(1, (total_products + PAGE_SIZE - 1) // PAGE_SIZE)
+    ss.setdefault("catalogue_page", 0)
+    ss.catalogue_page = min(ss.catalogue_page, total_pages - 1)
+    page = ss.catalogue_page
+    start = page * PAGE_SIZE
+    end = min(start + PAGE_SIZE, total_products)
+    st.caption(
+        f"Showing {start + 1}–{end} of {total_products} products"
+    )
+    grid_products = products.iloc[start:end]
+    grid_columns = st.columns(4, gap="medium")
+    for index, (_, product) in enumerate(grid_products.iterrows()):
+        with grid_columns[index % 4]:
+            render_product_card(product, start + index)
 
+    previous_col, page_col, next_col = st.columns([1, 2, 1])
+    with previous_col:
+        if st.button(
+            "← Previous",
+            disabled=(page == 0),
+            use_container_width=True,
+            key="previous_catalogue_page",
+        ):
+            ss.catalogue_page -= 1
+            st.rerun()
+    with page_col:
+        st.markdown(
+            f"<div style='text-align:center;padding:10px'>"
+            f"Page {page + 1} of {total_pages}</div>",
+            unsafe_allow_html=True,
+        )
+    with next_col:
+        if st.button(
+            "Next →",
+            disabled=(page >= total_pages - 1),
+            use_container_width=True,
+            key="next_catalogue_page",
+        ):
+            ss.catalogue_page += 1
+            st.rerun()
 
 
 # ============================================================

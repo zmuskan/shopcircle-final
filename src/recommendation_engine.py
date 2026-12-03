@@ -574,6 +574,7 @@ def recommend(
         "status": "success",
         "message": message,
         "products": selected,
+        "eligible_products": ranked.copy(),
         "filters": filter_log,
         "eligible_count": eligible_count,
         "displayed_count": displayed_count,
