@@ -12,7 +12,7 @@ from src.ui import CSS, F, ALIASES, card_html, comparison_frame, pick
 # ============================================================
 
 st.set_page_config(
-    page_title="ShopCircle | Discover better, together",
+    page_title="Specora | AI Smartphone Shopping Assistant",
     page_icon="✦",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -725,9 +725,9 @@ with st.container(key="shoppie_header"):
             <div class="brand">
                 <div class="brand-mark">S</div>
                 <div class="brand-copy">
-                    <div class="brand-name">ShopCircle</div>
+                    <div class="brand-name">Specora</div>
                     <div class="brand-tagline">
-                        DISCOVER · COMPARE · SHOP TOGETHER
+                        AI-POWERED SMARTPHONE SHOPPING ASSISTANT
                     </div>
                 </div>
             </div>
@@ -1216,4 +1216,4 @@ elif st.session_state.get("compare_dialog_open"):
 # FOOTER
 # ============================================================
 
-st.markdown(    """    <div style="text-align:center;padding:12px 0 22px;                color:#888493;font-size:12px;">        <strong>ShopCircle</strong> · Good finds are better together.        <br>        Powered by Shoppie, your personal shopping assistant.    </div>    """,    unsafe_allow_html=True,)
+st.markdown(    """    <div style="text-align:center;padding:12px 0 22px;                color:#888493;font-size:12px;">        <strong>Specora</strong> · AI-powered smartphone shopping assistant.        <br>        Powered by Shoppie, your personal shopping assistant.    </div>    """,    unsafe_allow_html=True,)

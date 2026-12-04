@@ -1,5 +1,5 @@
 \
-"""ShopCircle recommendation engine.
+"""Specora recommendation engine.
 
 Pipeline:
 1. Interpret natural-language intent.

@@ -1,11 +1,11 @@
 
 <div align="center">
 
-# SHOPCIRCLE
+# SPECORA
 
-### DISCOVER · COMPARE · SHOP TOGETHER
+### AI-POWERED SMARTPHONE SHOPPING ASSISTANT
 
-**An AI-powered conversational smartphone shopping assistant**
+**Specora is an AI-powered smartphone shopping assistant that translates natural-language shopping requirements into structured constraints, applies deterministic filtering and ranking, and explains product recommendations.**
 
 <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
 <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" />
@@ -14,9 +14,9 @@
 <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" />
 <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" />
 
-**Product:** ShopCircle  
-**AI Shopping Assistant:** Shoppie  
-**Repository:** [shopcircle-final](https://github.com/zmuskan/shopcircle-final)
+**Product:** Specora<br>
+**AI Shopping Assistant:** Shoppie<br>
+**Repository:** [specora](https://github.com/zmuskan/specora)
 
 </div>
 
@@ -61,7 +61,7 @@
 
 # 1. Project Overview
 
-**ShopCircle** is a conversational shopping assistant designed to simplify smartphone discovery, comparison and purchase decision-making.
+**Specora** is an AI-powered smartphone shopping assistant that translates natural-language shopping requirements into structured constraints, applies deterministic filtering and ranking, and explains product recommendations.
 
 The application combines a local language model with a deterministic product recommendation engine to translate natural-language shopping requests into structured product requirements.
 
@@ -71,7 +71,7 @@ For example:
 
 > I need a 5G smartphone under ₹25,000 with at least 8GB RAM, 128GB storage and good battery life.
 
-ShopCircle's AI assistant, **Shoppie**, interprets the request, extracts mandatory constraints and preferences, and passes the structured requirements to the recommendation engine.
+Specora's AI assistant, **Shoppie**, interprets the request, extracts mandatory constraints and preferences, and passes the structured requirements to the recommendation engine.
 
 The engine filters the catalogue, ranks eligible products and presents recommendations with explanations grounded in available product information.
 
@@ -79,15 +79,15 @@ Users can refine their search conversationally, browse the catalogue, compare sm
 
 ## Product positioning
 
-ShopCircle is designed to make product discovery more conversational and less fragmented.
+Specora makes smartphone product discovery more conversational and less fragmented.
 
-Its social-shopping positioning is reflected in the product identity and experience. It is an independent prototype, not an official MySocially integration.
+Specora is an independent prototype, not an official MySocially integration.
 
 ## Product identity
 
 | Element | Description |
 |---|---|
-| Product | ShopCircle |
+| Product | Specora |
 | AI assistant | Shoppie |
 | Domain | Smartphone shopping |
 | Primary interaction | Conversational product discovery |
@@ -99,27 +99,27 @@ Its social-shopping positioning is reflected in the product identity and experie
 
 ### Catalogue and product discovery
 
-![ShopCircle catalogue](images/1.img.png)
+![Specora catalogue](images/1.img.png)
 
 ### Conversational shopping assistant
 
-![ShopCircle conversational search](images/2.img.png)
+![Specora conversational search](images/2.img.png)
 
 ### Filtered recommendations
 
-![ShopCircle filtered recommendations](images/3.img.png)
+![Specora filtered recommendations](images/3.img.png)
 
 ### Side-by-side product comparison
 
-![ShopCircle product comparison](images/4.img.png)
+![Specora product comparison](images/4.img.png)
 
 ### Cart and checkout preview
 
-![ShopCircle checkout preview](images/5.img.png)
+![Specora checkout preview](images/5.img.png)
 
 ### Applied search requirements
 
-![ShopCircle requirement filtering](images/6.img.png)
+![Specora requirement filtering](images/6.img.png)
 
 ---
 
@@ -161,7 +161,7 @@ A conversational shopping assistant should instead understand the intent behind 
 
 **How can a shopping application convert flexible natural-language requirements into reliable product recommendations without allowing language-model output to compromise mandatory product constraints?**
 
-This is the central engineering problem addressed by ShopCircle.
+This is the central engineering problem addressed by Specora.
 
 ---
 
@@ -207,7 +207,7 @@ A checkout preview must not be represented as a real transaction or payment inte
 
 # 4. Solution Overview
 
-ShopCircle uses a hybrid architecture:
+Specora uses a hybrid architecture:
 
 - An LLM interprets natural-language shopping requests.
 - A validation layer checks the interpreted requirements.
@@ -877,7 +877,7 @@ The same principle applies to other mandatory specifications.
 
 A recommendation is more useful when the user understands why the product appeared.
 
-ShopCircle provides explanations based on available catalogue information.
+Specora provides explanations based on available catalogue information.
 
 Examples of useful explanation categories:
 
@@ -904,7 +904,7 @@ This helps separate:
 
 # 14. Why Structured Filtering Instead of RAG?
 
-One of the important architectural decisions in ShopCircle is the decision not to introduce a vector database or a retrieval-augmented generation pipeline for the current catalogue.
+One of the important architectural decisions in Specora is the decision not to introduce a vector database or a retrieval-augmented generation pipeline for the current catalogue.
 
 ## 14.1 Understanding the data
 
@@ -977,13 +977,13 @@ RAG could become relevant if the product scope expands to include unstructured p
 
 # 15. Shopping Experience and User Journey
 
-ShopCircle is designed as more than a conversational search box.
+Specora is designed as more than a conversational search box.
 
 The application supports a sequence of shopping activities.
 
 ```mermaid
 flowchart TD
-    A(["Open ShopCircle"]) --> B["Browse smartphone catalogue"]
+    A(["Open Specora"]) --> B["Browse smartphone catalogue"]
     B --> C["Ask Shoppie for recommendations"]
     C --> D["Review ranked products"]
     D --> E{"Need refinement?"}
@@ -1156,7 +1156,7 @@ Provides repeatable automated tests for the interpreter and recommendation engin
 # 19. Project Structure
 
 ```text
-shopcircle-final/
+specora/
 │
 ├── app.py
 │
@@ -1463,7 +1463,7 @@ A production deployment would also introduce hosting, storage, monitoring and po
 
 # 24. Limitations
 
-ShopCircle is a functional prototype, not a production-ready e-commerce platform.
+Specora is a functional prototype, not a production-ready e-commerce platform.
 
 Current limitations include:
 
@@ -1543,8 +1543,8 @@ These are proposed evaluation metrics; they are not reported experimental result
 ## Step 1: Clone the repository
 
 ```bash
-git clone https://github.com/zmuskan/shopcircle-final.git
-cd shopcircle-final
+git clone https://github.com/zmuskan/specora.git
+cd specora
 ```
 
 ## Step 2: Create a virtual environment
@@ -1644,7 +1644,7 @@ A concise demonstration can follow this sequence.
 
 | Sequence | Demonstration | What it establishes |
 |---|---|---|
-| 1 | Open ShopCircle | Application interface |
+| 1 | Open Specora | Application interface |
 | 2 | Browse the catalogue | Product discovery |
 | 3 | Enter a natural-language query | AI interpretation |
 | 4 | Add a follow-up requirement | Context preservation |
@@ -1657,7 +1657,7 @@ A concise demonstration can follow this sequence.
 
 **Introduction**
 
-"ShopCircle is a conversational smartphone shopping assistant. It helps users discover and compare products using natural-language requirements."
+"Specora is an AI-powered smartphone shopping assistant that translates natural-language shopping requirements into structured constraints, applies deterministic filtering and ranking, and explains product recommendations."
 
 **Search**
 
@@ -1763,9 +1763,9 @@ Interested in building practical applications that combine data processing, AI s
 
 [![GitHub](https://img.shields.io/badge/GitHub-zmuskan-181717?style=flat-square&logo=github)](https://github.com/zmuskan)
 
-**SHOPCIRCLE**
+**SPECORA**
 
-### DISCOVER · COMPARE · SHOP TOGETHER
+### AI-POWERED SMARTPHONE SHOPPING ASSISTANT
 
 <sub>Built with Python, Streamlit and local AI inference.</sub>
 
@@ -1775,6 +1775,6 @@ Interested in building practical applications that combine data processing, AI s
 
 <div align="center">
 
-**Thank you for exploring ShopCircle.**
+**Thank you for exploring Specora.**
 
 </div>

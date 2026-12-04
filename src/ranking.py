@@ -1,5 +1,5 @@
 
-"""ShopCircle product ranking and sorting.
+"""Specora product ranking and sorting.
 
 Hard filtering is performed separately in recommendation_engine.py.
 This module only ranks or sorts products that have already passed filtering.

@@ -1,6 +1,6 @@
 
 """
-ShopCircle — AI Query Interpreter
+Specora — AI Query Interpreter
 ---------------------------------
 Uses a local Ollama model to interpret natural-language shopping requests.
 
@@ -129,7 +129,7 @@ QUERY_SCHEMA = {
 
 
 SYSTEM_PROMPT = """
-You are the query-understanding component of ShopCircle, an AI shopping
+You are the query-understanding component of Specora, an AI shopping
 assistant for a fictional smartphone catalogue.
 
 Your task is to convert the customer's latest message into structured
@@ -724,7 +724,7 @@ Do not invent product specifications.
         """
         Public interface.
 
-        Returns a dictionary compatible with the existing ShopCircle
+        Returns a dictionary compatible with the existing Specora
         recommendation architecture.
         """
 
